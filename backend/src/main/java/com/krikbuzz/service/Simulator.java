@@ -1,0 +1,2 @@
+package com.krikbuzz.service;import org.springframework.scheduling.annotation.Scheduled;import org.springframework.stereotype.Component;import org.springframework.beans.factory.annotation.Value;
+@Component public class Simulator {private final MatchService service;@Value("${app.simulator-enabled:true}") boolean enabled;public Simulator(MatchService s){service=s;}@Scheduled(fixedRate=2500) public void tick(){if(enabled)try{service.simulate("demo");}catch(Exception e){System.err.println("Simulator: "+e.getMessage());}}}

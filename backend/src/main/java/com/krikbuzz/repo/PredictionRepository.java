@@ -1,0 +1,2 @@
+package com.krikbuzz.repo;import com.krikbuzz.model.Prediction;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;
+public interface PredictionRepository extends JpaRepository<Prediction,Long>{Optional<Prediction> findByUserIdAndMatchIdAndInningsAndOverNumber(Long u,String m,int i,int o);List<Prediction> findByMatchId(String m);List<Prediction> findByMatchIdAndInningsAndOverNumber(String m,int i,int o);}

@@ -1,0 +1,5 @@
+package com.krikbuzz.service;
+import com.krikbuzz.model.*;import com.krikbuzz.repo.*;import org.springframework.scheduling.annotation.Scheduled;import org.springframework.stereotype.Component;import java.util.*;
+@Component public class PredictionScorer {private final PredictionRepository predictions;private final BallRepository balls;public PredictionScorer(PredictionRepository p,BallRepository b){predictions=p;balls=b;}
+ @Scheduled(fixedRate=5000) public void scoreCompletedOvers(){for(Prediction p:predictions.findAll()){if(p.points!=null)continue;List<Ball> over=balls.findByMatchIdAndSeqGreaterThanOrderBySeqAsc(p.matchId,0).stream().filter(b->b.innings==p.innings&&b.overNumber==p.overNumber).toList();long legal=over.stream().filter(b->b.legal).count();if(legal<6)continue;int runs=over.stream().mapToInt(b->b.runs).sum();String actual=runs<=5?"0-5":runs<=10?"6-10":"11+";p.points=p.bucket.equals(actual)?10:(Math.abs(bucketValue(p.bucket)-bucketValue(actual))==1?3:0);predictions.save(p);}}
+ private int bucketValue(String b){return switch(b){case "0-5"->0;case "6-10"->1;default->2;};}}

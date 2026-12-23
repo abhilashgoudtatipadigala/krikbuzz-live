@@ -1,0 +1,2 @@
+package com.krikbuzz.config;import com.krikbuzz.ws.LiveHub;import org.springframework.context.annotation.Configuration;import org.springframework.web.socket.config.annotation.*;
+@Configuration @EnableWebSocket public class WebSocketConfig implements WebSocketConfigurer {private final LiveHub hub;public WebSocketConfig(LiveHub h){hub=h;}public void registerWebSocketHandlers(WebSocketHandlerRegistry r){r.addHandler(hub,"/ws").setAllowedOriginPatterns("*");}}

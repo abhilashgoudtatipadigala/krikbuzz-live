@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/krikbuzz}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt-secret: ${JWT_SECRET:change-this-secret-to-a-long-random-256-bit-value-before-deploying-123456}
+  simulator-enabled: ${SIMULATOR_ENABLED:true}
+  gemini-api-key: ${GEMINI_API_KEY:}
+  admin-email: ${ADMIN_EMAIL:}

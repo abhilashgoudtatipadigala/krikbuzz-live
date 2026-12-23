@@ -1,0 +1,2 @@
+package com.krikbuzz.repo; import com.krikbuzz.model.Ball;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;
+public interface BallRepository extends JpaRepository<Ball,Long>{List<Ball> findByMatchIdAndSeqGreaterThanOrderBySeqAsc(String matchId,long seq); Optional<Ball> findTopByMatchIdOrderBySeqDesc(String matchId); List<Ball> findByMatchIdOrderBySeqAsc(String matchId);}
