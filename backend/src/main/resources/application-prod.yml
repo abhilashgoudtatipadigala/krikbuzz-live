@@ -1,0 +1,14 @@
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt-secret: ${JWT_SECRET}
+  simulator-enabled: ${SIMULATOR_ENABLED:false}
+  gemini-api-key: ${GEMINI_API_KEY:}
+  admin-email: ${ADMIN_EMAIL:}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}

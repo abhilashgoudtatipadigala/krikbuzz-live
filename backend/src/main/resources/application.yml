@@ -16,7 +16,7 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 app:
-  jwt-secret: ${JWT_SECRET:change-this-secret-to-a-long-random-256-bit-value-before-deploying-123456}
+  jwt-secret: ${JWT_SECRET:local-development-secret-key-12345678901234567890}
   simulator-enabled: ${SIMULATOR_ENABLED:true}
   gemini-api-key: ${GEMINI_API_KEY:}
   admin-email: ${ADMIN_EMAIL:}
